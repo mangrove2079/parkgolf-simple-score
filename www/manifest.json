@@ -1,0 +1,16 @@
+{
+  "name": "파크골프 초간단 스코어",
+  "short_name": "초간단 스코어",
+  "description": "어르신을 위한 왕 큰 글씨 4인 파크골프 스코어카드 · 최대 1,000명 대회 명단·엑셀 업로드 · 조 편성 자동 뽑기 · 인증샷 PNG (KHS_LAB)",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F4E8",
+  "theme_color": "#0B3D2E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

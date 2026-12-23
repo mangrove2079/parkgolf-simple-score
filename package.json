@@ -1,0 +1,24 @@
+{
+  "name": "parkgolf-simple-score",
+  "version": "1.0.0",
+  "private": true,
+  "description": "파크골프 초간단 스코어 — 어르신을 위한 왕 큰 글씨 4인 스코어카드 · 최대 1,000명 대회 명단·엑셀 업로드 · 조 편성 자동 뽑기 (Capacitor Android)",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor '#0B3D2E' --iconBackgroundColorDark '#062018' --splashBackgroundColor '#0B3D2E' --splashBackgroundColorDark '#062018'",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^6.2.4"
+  }
+}

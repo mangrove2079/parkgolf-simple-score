@@ -1,0 +1,8 @@
+{
+  "appId": "com.khslab.parkgolfscore",
+  "appName": "파크골프 초간단 스코어",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
