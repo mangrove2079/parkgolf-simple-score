@@ -159,6 +159,9 @@ def main():
         must = [
             ("하단 3탭 (스코어·명단·전광판·기록)", 'data-tab="score"' in html and 'data-tab="roster"' in html and 'data-tab="records"' in html),
             ("대표 6개 구장 데이터", all(n in html for n in ["목포 부주산국제 파크골프장", "구미 고아 파크골프장", "밀양 파크골프장", "이천 장호원 파크골프장", "광주 북구 파크골프장", "세종 금강 파크골프장"])),
+            ("전국 야외 구장 575곳 DB (VENUE_DB_RAW)", "VENUE_DB_RAW" in html and '"c575"' in html and '전국 ' in html),
+            ("구장 고르기(검색·지역·ㄱㄴㄷ)·직접 입력 모드", "venuePickerBtn" in html and "venueSearch" in html and "venueRegion" in html and "customVenueBtn" in html and "function applyCustomVenue" in html and "function filterVenues" in html),
+            ("실측/표준 Par 배지", "실측 Par 자동 적용" in html and "표준 Par(33) 적용 · 필요 시 직접 수정" in html and "KPGA 표준 9홀" in html),
             ("최대 1,000명 상수", "MAX_ROSTER = 1000" in html and "PAGE_SIZE = 50" in html),
             ("1,000명 양식 파일명", "khslab-parkgolf-1000-template.csv" in html),
             ("자동 등록 문구", "'명 자동 등록 완료!'" in html),
