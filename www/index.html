@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B3D2E">
-<meta name="description" content="파크골프 초간단 스코어 v2 — 어르신을 위한 왕 큰 글씨 4인 스코어카드, 전국 야외 파크골프장 575곳 홀별 Par 자동, ✏️ 직접 입력, 최대 1,000명 대회 명단·엑셀 업로드, 조 편성 자동 뽑기, 인증샷 PNG. KHS_LAB 국민건강안전연구소">
+<meta name="description" content="파크골프 초간단 스코어 v3.1 — 어르신을 위한 왕 큰 글씨 4인 스코어카드, 전국 야외 파크골프장 575곳 홀별 Par 자동, ✏️ 직접 입력, 최대 1,000명 대회 명단·엑셀 업로드, 조 편성 자동 뽑기, 📝 대회 명단 세로 스코어표(홀별 −/+ 입력·🎯 심판 패드 모드·병합 전송·대회 성적 CSV), 인증샷 PNG. KHS_LAB 국민건강안전연구소">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -543,11 +543,155 @@ html.font-xl .p-score{font-size:1.62rem;}
 }
 .confirm-msg{text-align:center; font-size:.98rem; font-weight:800; line-height:1.5; padding:8px 4px;}
 
+/* ---------- v3: 대회 명단 세로 스코어표 ---------- */
+.rs-venue-info{
+  margin:2px 0 6px; padding:5px 9px; border-radius:11px;
+  background:#EDF5EF; border:1px solid #CBE0D2; color:#0B3D2E;
+  font-size:.78rem; font-weight:800; line-height:1.35;
+}
+.rs-venue-info.warn{background:#FFF4DA; border-color:#F3C36B; color:#7A5200;}
+.rs-chips{
+  display:flex; flex-wrap:nowrap; gap:5px; margin:4px 0 6px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;
+}
+.rs-chip{
+  flex:none; min-height:40px; padding:0 11px; border-radius:999px;
+  border:2px solid #CFC3A4; background:#fff;
+  font-weight:800; font-size:.84rem; color:var(--muted); white-space:nowrap;
+}
+.rs-chip small{font-size:.72rem; font-weight:800; opacity:.8; margin-left:2px;}
+.rs-chip.active{background:var(--emerald); border-color:var(--emerald); color:var(--gold-light);}
+.rs-search{
+  width:100%; height:48px; border-radius:13px; border:2px solid #CFC3A4;
+  font-size:.98rem; padding:0 12px; margin:0 0 6px; background:#fff;
+}
+.rs-badge-row{display:flex; align-items:center; gap:6px; margin:0 0 6px;}
+.rs-entered-badge{
+  display:inline-block; padding:4px 10px; border-radius:999px;
+  background:#E2F3EA; border:1.5px solid #7ADFAE; color:#0B5B3E;
+  font-size:.82rem; font-weight:900; line-height:1.25;
+}
+.rs-entered-badge.zero{background:#F3EEE0; border-color:#E4D9BC; color:var(--muted);}
+.rs-rank-btn{
+  margin-left:auto; flex:none; min-height:40px; padding:0 10px; border-radius:11px;
+  border:2px solid #D9C98F; background:#FFFDF6; color:var(--emerald);
+  font-weight:800; font-size:.82rem; white-space:nowrap;
+}
+.rs-item{
+  border:1.5px solid var(--line); border-radius:14px; background:#FFFEFA;
+  margin-bottom:6px; overflow:hidden;
+}
+.rs-item:last-child{margin-bottom:0;}
+.rs-row{display:flex; align-items:center; gap:6px; padding:7px 8px 2px; min-width:0;}
+.rs-no{
+  flex:none; min-width:30px; height:26px; padding:0 5px; border-radius:999px;
+  background:var(--emerald); color:var(--gold-light);
+  font-size:.76rem; font-weight:900; display:flex; align-items:center; justify-content:center;
+}
+.rs-who{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.2;}
+.rs-name{font-size:.98rem; font-weight:900; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rs-club{font-size:.72rem; font-weight:700; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rs-grp{
+  flex:none; padding:2px 8px; border-radius:8px; background:#FAF0CD; color:var(--emerald);
+  font-size:.78rem; font-weight:900; white-space:nowrap;
+}
+.rs-grp.none{background:#EFEADB; color:#8A8676;}
+.rs-row2{display:flex; align-items:center; gap:6px; padding:2px 8px 7px; min-width:0;}
+.rs-total{flex:none; display:inline-flex; align-items:baseline; gap:1px; font-weight:900; color:var(--ink);}
+.rs-total b{font-size:1.12rem; line-height:1.1;}
+.rs-total small{font-size:.72rem; color:var(--muted); font-weight:800;}
+.rs-prog{flex:none; font-size:.78rem; font-weight:800; color:var(--muted); white-space:nowrap;}
+.rs-diff{
+  flex:none; padding:1px 8px; border-radius:10px; font-weight:900; font-size:.86rem; font-style:normal;
+  background:#E7E1D0; color:var(--muted); white-space:nowrap;
+}
+.rs-diff.under{background:#E3F0FD; color:#135FA8;}
+.rs-diff.even{background:#E2F3EA; color:#0F6B4B;}
+.rs-diff.over{background:#FBE9E4; color:#B03A2C;}
+.rs-toggle{
+  margin-left:auto; flex:none; min-height:40px; padding:0 10px; border-radius:11px;
+  border:2px solid #9CCFB4; background:#EDF5EF; color:var(--emerald);
+  font-weight:900; font-size:.82rem; white-space:nowrap;
+}
+.rs-holes{border-top:1px dashed var(--line); padding:6px 8px 8px; background:#FBF8EE;}
+.rs-course-block{margin-top:4px;}
+.rs-course-block + .rs-course-block{margin-top:8px;}
+.rs-course-lbl{font-size:.76rem; font-weight:900; color:#7A5C0A; margin:0 0 4px 2px; line-height:1.3;}
+.rs-course-lbl small{font-weight:700; color:var(--muted);}
+.rs-hole-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px;}
+.rs-hole{border:1.5px solid #E5DCC5; border-radius:12px; background:#fff; padding:4px 5px 5px; min-width:0;}
+.rs-hole.done{border-color:#9CCFB4; background:#F4FBF7;}
+.rs-hole-top{display:flex; align-items:baseline; justify-content:space-between; gap:4px; padding:0 2px 2px;}
+.rs-hno{font-size:.82rem; font-weight:900; color:var(--emerald);}
+.rs-hpar{font-size:.72rem; font-weight:800; color:#7A5C0A; white-space:nowrap;}
+.rs-step{display:flex; align-items:stretch; gap:4px;}
+.rs-step-btn{
+  flex:none; width:46px; height:48px; border-radius:11px;
+  font-size:1.4rem; font-weight:900; line-height:1; padding:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.rs-step-btn.minus{background:#EFE7D2; color:#7A5C0A; border:2px solid #DCCB9C;}
+.rs-step-btn.plus{background:var(--emerald); color:var(--gold-light); border:2px solid var(--emerald);}
+.rs-step-btn:active{transform:translateY(1px);}
+.rs-val{
+  flex:1; min-width:0; display:flex; align-items:center; justify-content:center;
+  font-size:1.34rem; font-weight:900; color:var(--ink);
+  background:#F6F1E2; border-radius:10px; border:2px solid #E8E0CC; line-height:1.1;
+}
+.rs-val.empty{color:#B9B09A;}
+.rs-hole.done .rs-val{background:#EAF6EF; border-color:#A9D3BC; color:#0F6B4B;}
+.rs-list-info{font-size:.78rem; color:var(--muted); font-weight:700; text-align:center; margin-top:4px;}
+/* 심판 패드 모드 · 코스 필터 */
+.rs-course-chips{margin-top:0;}
+.rs-course-chips .rs-chip{min-height:36px; font-size:.8rem; padding:0 10px;}
+.rs-course-chips .rs-chip.active{background:var(--gold-deep); border-color:var(--gold-deep); color:#FFFDF6;}
+.rs-pad-row{display:flex; flex-direction:column; gap:3px; margin:2px 0 2px;}
+.rs-pad-lbl{font-size:.82rem; font-weight:900; color:var(--emerald);}
+.rs-pad-select{
+  width:100%; height:48px; border-radius:13px; border:2px solid var(--emerald);
+  background:#EDF5EF; color:var(--emerald); font-weight:900; font-size:.96rem; padding:0 10px;
+}
+.rs-pad-hint{margin:0 0 6px;}
+.rs-pad-box{margin-top:6px; padding:5px 6px 6px; border:1.5px dashed #C9AE55; border-radius:13px; background:#FFF8E1;}
+.rs-hole-pad{border-color:var(--gold); background:#FFFDF6; padding:5px 6px 6px;}
+.rs-hole-pad .rs-hole-top{padding:0 3px 3px;}
+.rs-hole-pad .rs-hno{font-size:1.04rem;}
+.rs-hole-pad .rs-hpar{font-size:.88rem;}
+.rs-step-pad{gap:6px;}
+.rs-step-pad .rs-step-btn{width:68px; height:62px; font-size:1.85rem; border-radius:14px;}
+.rs-step-pad .rs-val{font-size:1.85rem; min-height:62px;}
+html.font-xl .rs-step-pad .rs-step-btn{width:64px;}
+.room-register-btn{margin-top:8px; min-height:50px; font-size:.94rem;}
+#rsSendBtn{margin-top:8px;}
+#rsCsvBtn{margin-top:8px;}
+#rsMsg{margin:6px 0 0; text-align:center;}
+.room-entered{
+  display:inline-block; margin-left:2px; padding:1px 8px; border-radius:999px;
+  background:#0B3D2E; color:var(--gold-light); font-size:.76rem; font-weight:900; white-space:nowrap;
+}
+/* 순위 보기 모달 */
+.rs-rank-seg{margin-bottom:8px;}
+.rs-rank-head{font-size:.84rem; font-weight:900; color:var(--emerald); margin:8px 2px 4px; padding:4px 8px; background:#EDF5EF; border-radius:9px;}
+.rs-rank-row{display:flex; align-items:center; gap:6px; padding:6px 3px; border-bottom:1px dashed #EFE8D7; font-size:.9rem; font-weight:800;}
+.rs-rank-row:last-child{border-bottom:none;}
+.rs-rank-no{flex:none; width:2em; text-align:center; font-weight:900; color:#8A6A10;}
+.rs-rank-who{flex:1; min-width:0; display:flex; align-items:center; gap:4px; overflow:hidden;}
+.rs-rank-name{font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.rs-rank-grp{flex:none; padding:1px 6px; border-radius:7px; background:#FAF0CD; color:var(--emerald); font-size:.72rem; font-weight:900;}
+.rs-rank-holes{flex:none; font-size:.74rem; color:var(--muted); font-weight:700; white-space:nowrap;}
+.rs-rank-sc{flex:none; font-weight:900;}
+.rs-rank-diff{flex:none; padding:1px 7px; border-radius:9px; font-size:.8rem; font-weight:900; background:#E7E1D0; color:var(--muted);}
+.rs-rank-diff.under{background:#E3F0FD; color:#135FA8;}
+.rs-rank-diff.even{background:#E2F3EA; color:#0F6B4B;}
+.rs-rank-diff.over{background:#FBE9E4; color:#B03A2C;}
+.rs-rank-empty{text-align:center; font-size:.9rem; color:var(--muted); font-weight:700; padding:16px 6px;}
+
 /* ---------- 넓은 화면 ---------- */
 @media (min-width:520px){
   .p-grid{grid-template-columns:repeat(4,1fr);}
   .rank-grid{grid-template-columns:repeat(4,1fr);}
   .stat-num{font-size:1.8rem;}
+  .rs-hole-grid{grid-template-columns:repeat(3, minmax(0,1fr));}
 }
 
 </style>
@@ -672,14 +816,46 @@ html.font-xl .p-score{font-size:1.62rem;}
       </div>
     </div>
 
+    <!-- v3: 대회 명단 세로 스코어표 (이름 세로 나열 · 홀별 입력 · 전광판 전송) -->
+    <div class="card" id="rsCard">
+      <h3>📝 대회 명단 세로 스코어표</h3>
+      <div id="rsVenueInfo" class="rs-venue-info"></div>
+      <div id="rsGroupChips" class="rs-chips" role="group" aria-label="조 필터"></div>
+      <div id="rsCourseChips" class="rs-chips rs-course-chips" role="group" aria-label="코스 필터"></div>
+      <div class="rs-pad-row">
+        <label class="rs-pad-lbl" for="rsPadSelect">🎯 담당 홀 고정 (심판 패드 모드)</label>
+        <select id="rsPadSelect" class="rs-pad-select" aria-label="담당 홀 고정(심판 패드 모드)">
+          <option value="0">전체 홀 보기</option>
+        </select>
+      </div>
+      <p id="rsPadHint" class="hint rs-pad-hint"></p>
+      <input type="search" id="rsSearch" class="rs-search" placeholder="🔍 이름 · 클럽 검색" autocomplete="off" aria-label="이름 · 클럽 검색">
+      <div class="rs-badge-row">
+        <span id="rsEnteredBadge" class="rs-entered-badge zero" role="status" aria-live="polite">0명 입력됨</span>
+        <button type="button" id="rsRankBtn" class="rs-rank-btn">🏅 순위 보기</button>
+      </div>
+      <div id="rsList"></div>
+      <div id="rsListInfo" class="rs-list-info"></div>
+      <div class="pager" id="rsPager">
+        <button type="button" id="rsPagePrev">◀ 이전</button>
+        <span id="rsPageInfo">1 / 1쪽</span>
+        <button type="button" id="rsPageNext">다음 ▶</button>
+      </div>
+      <button type="button" id="rsSendBtn" class="btn-emerald">📡 입력된 선수 전체 → TV 전광판 전송</button>
+      <button type="button" id="rsCsvBtn" class="btn-gold">📊 대회 성적 CSV 저장</button>
+      <p id="rsMsg" class="hint"></p>
+    </div>
+
     <div class="card" id="roomCard">
       <h3>📡 본체 TV 전광판 연동</h3>
-      <p class="hint">6자리 방 코드로 「파크골프의 모든 것」 TV 전광판(scoreboard.html?code=…)에 스코어카드 4인 점수를 그대로 보낼 수 있어요.</p>
+      <p class="hint">6자리 방 코드로 「파크골프의 모든 것」 TV 전광판(scoreboard.html?code=…)에 📝 대회 명단 세로 스코어표(입력된 선수 전체)와 스코어카드 4인 점수를 그대로 보낼 수 있어요. <b>방 불러오기</b>를 누르면 그 방의 선수 명단·기존 점수도 자동으로 내려받아요.</p>
       <div id="roomStatus" class="room-status"></div>
       <div class="room-row">
         <input id="roomCodeInput" maxlength="6" placeholder="6자리 코드" autocapitalize="characters" autocomplete="off" aria-label="대회방 6자리 코드">
         <button type="button" id="roomEnterBtn">불러오기</button>
       </div>
+      <button type="button" id="roomRegisterBtn" class="btn-gold room-register-btn">📤 방 명단 올리기 (초기 0타 등록)</button>
+      <p class="hint">방장이 명단(36~1,000명)을 이 버튼으로 먼저 올려 두면, 심판 패드 9대는 <b>방 불러오기</b>만 눌러도 이름·조·기존 점수를 그대로 받아요. 이미 점수가 있는 선수는 덮어쓰지 않아요.</p>
       <details class="room-create">
         <summary>➕ 새 대회방 만들기</summary>
         <input id="roomTitleInput" maxlength="40" placeholder="대회명 (예: 목포시장배 파크골프대회)" aria-label="대회명">
@@ -1379,11 +1555,14 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     room: 'pgs_room'
   };
   var LS_PREFIX = 'pgs_';
+  // v3: 대회 명단 세로 스코어표 — 본체(parkgolf-all-in-one v18.1) 공통 규격 고정 키
+  var LS_ROSTER_SCORES = 'pg_roster_scores';
   // KPGA 표준 9홀 Par — 3·4·3·4·3·5·3·4·4 = 33 (v2: 전국 575곳 중 실측 Par가 없는 구장에만 사용)
   var STD_PAR = [3, 4, 3, 4, 3, 5, 3, 4, 4];
   var STD_PAR_SUM = 33;
   var MAX_ROSTER = 1000;
   var PAGE_SIZE = 50;
+  var RS_PAGE_SIZE = 20; // v3 명단 세로 스코어표: 1,000명도 버벅이지 않게 20명씩
   var MAX_SCORE = 30;
 
   // ===========================================================================
@@ -1518,6 +1697,12 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
   // ===========================================================================
   var state = null, records = [], roster = [], settings = null, room = null;
   var rosterPage = 1, rosterQuery = '';
+  // v3 대회 명단 세로 스코어표 상태
+  var rosterScores = {};      // { "<번호|이름>": { "<홀번호>": 타수 } }
+  var rsGroupFilter = 'ALL';  // 'ALL' | 조 이름 | '미배정'
+  var rsCourseFilter = 'ALL'; // v3.1: 'ALL' | 'A' | 'B' | 'C' | 'D'
+  var rsPadHole = 0;          // v3.1: 0 = 전체 홀 보기 · 1~N = 담당 홀 고정(심판 패드 모드)
+  var rsQuery = '', rsPage = 1, rsOpen = {}, rsRankMode = 'all';
   var lastCertDataUrl = '';
   var modalActions = [];
   var toastTimer = null;
@@ -1618,6 +1803,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     state = normalizeState(lsGet(LS.state, null));
     records = normalizeRecords(lsGet(LS.records, []));
     roster = normalizeRoster(lsGet(LS.roster, []));
+    loadRosterScores();
     var st = lsGet(LS.settings, null);
     settings = defaultSettings();
     if (st && typeof st === 'object') {
@@ -2122,6 +2308,8 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     for (var p = 0; p < 4; p++) updateCell(idx, p);
     renderSetup();
     renderRank();
+    renderRosterScores();   // v3: Par 수정 → 세로 스코어표의 파 대비도 바로 바뀜
+    renderRoom();
     showToast('✏️ ' + h.no + '홀 Par를 ' + next + '로 바꿨어요.', 'ok');
     return next;
   }
@@ -2224,6 +2412,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     renderNames();
     renderHoles();
     renderRank();
+    renderRosterScores();   // v3: 구장·홀 수·Par 변경을 대회 명단 세로 스코어표에 연동
   }
 
   function adjustScore(idx, p, delta) {
@@ -2880,7 +3069,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     // 아직 한 번도 저장하지 않은 기본 키도 백업에 담아 복원 시 항상 전체가 복구되게 함
     var defaults = { pgs_state: state, pgs_records: records, pgs_roster: roster, pgs_settings: settings, pgs_room: room };
     Object.keys(defaults).forEach(function (k) { if (!(k in keys)) keys[k] = defaults[k]; });
-    return { app: 'parkgolf-simple-score', name: '파크골프 초간단 스코어', version: 2, exportedAt: new Date().toISOString(), keys: keys };
+    return { app: 'parkgolf-simple-score', name: '파크골프 초간단 스코어', version: 3, exportedAt: new Date().toISOString(), keys: keys };
   }
   function restoreBackup(obj) {
     if (!obj || typeof obj !== 'object' || !obj.keys || typeof obj.keys !== 'object') throw new Error('백업 파일 형식이 아니에요.');
@@ -3141,6 +3330,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
         rows + '</div>';
     }
     updateGroupButtons();
+    renderRosterScores(); // v3: 명단이 바뀌면 대회 명단 세로 스코어표도 바로 갱신
   }
 
   function updateGroupButtons() {
@@ -3319,6 +3509,891 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
   }
 
   // ===========================================================================
+  // 10-B. v3 대회 명단 세로 스코어표 (이름 세로 나열 · 홀별 −/값/+ · 전광판 전송)
+  //   · 저장 키: pg_roster_scores  { v:1, scores: { "<번호|이름>": { "<홀번호>": 타수 } } }
+  //   · 전송 payload: 본체 parkgolf-all-in-one v18.1 tournament_scores 와 100% 동일
+  //     { room_code, player_name, group_name, total_strokes, total_par, holes_done,
+  //       holes_json:{ v, holes:[{no, par, strokes, course, hole}], holes_done,
+  //                    played_par, total_par, room_holes }, updated_at }
+  // ===========================================================================
+  function rsKeyOf(p) {
+    return String(p && p.no != null ? p.no : '') + '|' + String(p && p.name ? p.name : '');
+  }
+  function rsGroupOf(p) { return (p && p.group) ? p.group : '미배정'; }
+
+  function normalizeRosterScores(raw) {
+    var out = {};
+    var src = null;
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      if (raw.scores && typeof raw.scores === 'object' && !Array.isArray(raw.scores)) src = raw.scores;
+      else src = raw; // { "번호|이름": { "1": 4 } } 직접 맵 형태도 허용
+    }
+    if (src) {
+      Object.keys(src).forEach(function (k) {
+        var row = src[k];
+        if (!row || typeof row !== 'object') return;
+        var one = {};
+        Object.keys(row).forEach(function (hk) {
+          var hn = parseInt(hk, 10);
+          var v = parseInt(row[hk], 10);
+          if (hn >= 1 && hn <= 36 && v > 0 && v <= MAX_SCORE) one[String(hn)] = v;
+        });
+        if (Object.keys(one).length) out[k] = one;
+      });
+    }
+    return out;
+  }
+  function loadRosterScores() {
+    rosterScores = normalizeRosterScores(lsGet(LS_ROSTER_SCORES, null));
+  }
+  function saveRosterScores() {
+    return lsSet(LS_ROSTER_SCORES, { v: 1, scores: rosterScores, updatedAt: new Date().toISOString() });
+  }
+
+  // 현재 선택된 구장·홀 수·Par(실측/표준/직접 입력) 기준 홀 배열
+  function rsHoles() { return getHoles(); }
+
+  // 코스 필터(A/B/C/D) · 담당 홀 고정(심판 패드 모드) 스코프
+  function rsCourses(holes) {
+    holes = holes || rsHoles();
+    var seen = {}, list = [];
+    holes.forEach(function (h) { if (!seen[h.course]) { seen[h.course] = true; list.push(h.course); } });
+    return list;
+  }
+  function rsScopeHoles(holes) {
+    holes = holes || rsHoles();
+    if (rsCourseFilter === 'ALL') return holes;
+    var out = holes.filter(function (h) { return h.course === rsCourseFilter; });
+    return out.length ? out : holes;
+  }
+  function rsPadDef(holes) {
+    holes = holes || rsHoles();
+    if (!rsPadHole) return null;
+    var sc = rsScopeHoles(holes);
+    for (var i = 0; i < sc.length; i++) if (sc[i].no === rsPadHole) return sc[i];
+    return null;
+  }
+  // 이 패드가 지금 입력하고 전송할 홀들 (담당 홀이 있으면 그 홀만 · 없으면 코스 필터 범위)
+  function rsActiveHoles(holes) {
+    holes = holes || rsHoles();
+    var pd = rsPadDef(holes);
+    if (pd) return [pd];
+    return rsScopeHoles(holes);
+  }
+
+  function rsSummary(key, holes) {
+    holes = holes || rsHoles();
+    var sc = rosterScores[key] || {};
+    var strokes = 0, playedPar = 0, count = 0;
+    for (var i = 0; i < holes.length; i++) {
+      var v = parseInt(sc[holes[i].no], 10);
+      if (v > 0) { strokes += v; playedPar += holes[i].par; count++; }
+    }
+    return {
+      strokes: strokes, playedPar: playedPar, count: count,
+      diff: strokes - playedPar, total: holes.length,
+      inProgress: count > 0 && count < holes.length
+    };
+  }
+
+  function rsEnteredCount() {
+    var sc = rsActiveHoles();
+    var n = 0;
+    for (var i = 0; i < roster.length; i++) if (rsSummary(rsKeyOf(roster[i]), sc).count > 0) n++;
+    return n;
+  }
+
+  // 순위: 본체 rankRows 와 동일 — 진행 홀 파 대비 → 진행 홀 많은 순 → 총타수 적은 순
+  function rsRankedAll() {
+    var holes = rsHoles();
+    var items = [];
+    roster.forEach(function (p, i) {
+      var key = rsKeyOf(p);
+      var s = rsSummary(key, holes);
+      if (!(s.count > 0)) return;
+      items.push({ p: p, i: i, key: key, sum: s });
+    });
+    items.sort(function (a, b) {
+      return (a.sum.diff - b.sum.diff) || (b.sum.count - a.sum.count) || (a.sum.strokes - b.sum.strokes) || cmpKoName(a.p.name, b.p.name) || (a.i - b.i);
+    });
+    items.forEach(function (x) {
+      x.rank = 1;
+      items.forEach(function (y) {
+        if (((y.sum.diff - x.sum.diff) || (x.sum.count - y.sum.count) || (x.sum.strokes - y.sum.strokes)) < 0) x.rank++;
+      });
+    });
+    return items;
+  }
+
+  function rsGroupCounts() {
+    var counts = {}, list = [];
+    roster.forEach(function (p) {
+      var g = rsGroupOf(p);
+      if (!counts[g]) { counts[g] = 0; list.push(g); }
+      counts[g]++;
+    });
+    list.sort(function (a, b) {
+      if (a === '미배정') return 1;
+      if (b === '미배정') return -1;
+      return cmpGroupLabel(a, b);
+    });
+    return { list: list, counts: counts };
+  }
+
+  function rsFilteredList() {
+    var q = normSearch(rsQuery);
+    var out = [];
+    roster.forEach(function (p, i) {
+      if (rsGroupFilter !== 'ALL' && rsGroupOf(p) !== rsGroupFilter) return;
+      if (q) {
+        var hit = normSearch(p.name).indexOf(q) >= 0 || normSearch(p.club).indexOf(q) >= 0 || String(p.no || '') === q;
+        if (!hit) return;
+      }
+      out.push({ p: p, i: i, key: rsKeyOf(p) });
+    });
+    return out;
+  }
+
+  function rsHolesHtml(x, holes) {
+    var sc = rosterScores[x.key] || {};
+    var blocks = [];
+    var cur = null;
+    holes.forEach(function (h) {
+      if (!cur || cur.course !== h.course) {
+        cur = { course: h.course, from: h.no, to: h.no, parSum: 0, cells: [] };
+        blocks.push(cur);
+      }
+      cur.to = h.no;
+      cur.parSum += h.par;
+      var v = parseInt(sc[h.no], 10) || 0;
+      cur.cells.push(
+        '<div class="rs-hole' + (v > 0 ? ' done' : '') + '" data-rs-cell="' + h.no + '">' +
+          '<div class="rs-hole-top"><span class="rs-hno">' + h.no + 'H</span><small class="rs-hpar">파' + h.par + '</small></div>' +
+          '<div class="rs-step">' +
+            '<button type="button" class="rs-step-btn minus" data-rs-step="-1" data-rs-key="' + esc(x.key) + '" data-hole="' + h.no + '" aria-label="' + esc(x.p.name) + ' ' + h.no + '홀 빼기">−</button>' +
+            '<span class="rs-val' + (v > 0 ? '' : ' empty') + '" data-rs-val="' + h.no + '">' + (v > 0 ? v : '–') + '</span>' +
+            '<button type="button" class="rs-step-btn plus" data-rs-step="1" data-rs-key="' + esc(x.key) + '" data-hole="' + h.no + '" aria-label="' + esc(x.p.name) + ' ' + h.no + '홀 더하기">+</button>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+    return blocks.map(function (b) {
+      return '<div class="rs-course-block">' +
+        '<div class="rs-course-lbl">' + esc(b.course) + '코스 · ' + b.from + '~' + b.to + '홀 <small>(기준파 ' + b.parSum + ')</small></div>' +
+        '<div class="rs-hole-grid">' + b.cells.join('') + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  // 심판 패드 모드: 담당 홀 하나만 왕 큰 − / 값 / + 로 (펼침 없이 모든 행에 바로)
+  function rsPadBoxHtml(x, h) {
+    var v = parseInt((rosterScores[x.key] || {})[h.no], 10) || 0;
+    return '<div class="rs-pad-box">' +
+      '<div class="rs-hole rs-hole-pad' + (v > 0 ? ' done' : '') + '" data-rs-cell="' + h.no + '">' +
+        '<div class="rs-hole-top"><span class="rs-hno">' + h.no + '홀</span><small class="rs-hpar">파' + h.par + ' · ' + esc(h.course) + '코스</small></div>' +
+        '<div class="rs-step rs-step-pad">' +
+          '<button type="button" class="rs-step-btn minus" data-rs-step="-1" data-rs-key="' + esc(x.key) + '" data-hole="' + h.no + '" aria-label="' + esc(x.p.name) + ' ' + h.no + '홀 빼기">−</button>' +
+          '<span class="rs-val' + (v > 0 ? '' : ' empty') + '" data-rs-val="' + h.no + '">' + (v > 0 ? v : '–') + '</span>' +
+          '<button type="button" class="rs-step-btn plus" data-rs-step="1" data-rs-key="' + esc(x.key) + '" data-hole="' + h.no + '" aria-label="' + esc(x.p.name) + ' ' + h.no + '홀 더하기">+</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function rsItemHtml(x, scope, pad) {
+    var s = rsSummary(x.key, scope);
+    var open = !!rsOpen[x.key];
+    var grpCls = x.p.group ? 'rs-grp' : 'rs-grp none';
+    var grpTxt = x.p.group ? x.p.group : '미배정';
+    var dCls = s.count ? diffClass(s.diff) : 'none';
+    var dTxt = s.count ? fmtDiff(s.diff) : '–';
+    return '<div class="rs-item' + (pad ? ' rs-item-pad' : '') + '" data-rs-key="' + esc(x.key) + '">' +
+      '<div class="rs-row">' +
+        '<span class="rs-no">' + esc(String(x.p.no || (x.i + 1))) + '</span>' +
+        '<div class="rs-who"><span class="rs-name">' + esc(x.p.name) + '</span>' +
+          (x.p.club ? '<span class="rs-club">' + esc(x.p.club) + '</span>' : '') + '</div>' +
+        '<span class="' + grpCls + '">' + esc(grpTxt) + '</span>' +
+      '</div>' +
+      '<div class="rs-row2">' +
+        '<span class="rs-total" data-rs-total><b>' + (s.count ? s.strokes : '–') + '</b><small>타</small></span>' +
+        '<span class="rs-prog" data-rs-prog>' + s.count + '/' + scope.length + '홀</span>' +
+        '<em class="rs-diff ' + dCls + '" data-rs-diff>' + dTxt + '</em>' +
+        (pad ? '' : '<button type="button" class="rs-toggle" data-rs-toggle="' + esc(x.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + (open ? '접기 ▴' : '홀별 입력 ▾') + '</button>') +
+      '</div>' +
+      (pad ? rsPadBoxHtml(x, pad) : '<div class="rs-holes' + (open ? '' : ' hidden') + '" data-rs-holes="' + esc(x.key) + '">' + (open ? rsHolesHtml(x, scope) : '') + '</div>') +
+    '</div>';
+  }
+
+  function renderRosterScores() {
+    var holes = rsHoles();
+    var fullPar = holes.reduce(function (a, h) { return a + h.par; }, 0);
+    // 코스 필터·담당 홀 유효성 확인 (홀 수가 바뀌면 자동 초기화)
+    var courses = rsCourses(holes);
+    if (rsCourseFilter !== 'ALL' && courses.indexOf(rsCourseFilter) < 0) rsCourseFilter = 'ALL';
+    var scope = rsScopeHoles(holes);
+    if (rsPadHole && !rsPadDef(holes)) rsPadHole = 0;
+    var pad = rsPadDef(holes);
+    var info = $('rsVenueInfo');
+    if (info) {
+      var badge = venueBadgeInfo();
+      var txt = '📍 ' + venueName() + ' · ' + holes.length + '홀 · 전체 기준파 ' + fullPar + ' (' + (badge ? badge.text : '표준 Par') + ')';
+      var mismatch = isValidCode(room.code) && room.holes && Number(room.holes) !== holes.length;
+      if (mismatch) txt += ' · ⚠️ 대회방은 ' + room.holes + '홀 — [스코어] 탭에서 홀 수를 맞춰 주세요';
+      info.textContent = txt;
+      info.className = 'rs-venue-info' + (mismatch ? ' warn' : '');
+    }
+    // ① 조 필터 칩 (전체 · 실제 조 이름들 · 미배정)
+    var gm = rsGroupCounts();
+    if (rsGroupFilter !== 'ALL' && gm.list.indexOf(rsGroupFilter) < 0) rsGroupFilter = 'ALL';
+    var chips = $('rsGroupChips');
+    if (chips) {
+      var ch = '<button type="button" class="rs-chip' + (rsGroupFilter === 'ALL' ? ' active' : '') + '" data-rs-grp="ALL" aria-pressed="' + (rsGroupFilter === 'ALL' ? 'true' : 'false') + '">전체 <small>' + roster.length + '</small></button>';
+      gm.list.forEach(function (g) {
+        ch += '<button type="button" class="rs-chip' + (rsGroupFilter === g ? ' active' : '') + '" data-rs-grp="' + esc(g) + '" aria-pressed="' + (rsGroupFilter === g ? 'true' : 'false') + '">' + esc(g) + ' <small>' + gm.counts[g] + '</small></button>';
+      });
+      chips.innerHTML = ch;
+    }
+    // ①-b 코스 필터 칩 (전체 코스 · A코스 · B코스 …)
+    var cchips = $('rsCourseChips');
+    if (cchips) {
+      var chtml = '<button type="button" class="rs-chip' + (rsCourseFilter === 'ALL' ? ' active' : '') + '" data-rs-course="ALL" aria-pressed="' + (rsCourseFilter === 'ALL' ? 'true' : 'false') + '">전체 코스</button>';
+      courses.forEach(function (c) {
+        var n = holes.filter(function (h) { return h.course === c; }).length;
+        chtml += '<button type="button" class="rs-chip' + (rsCourseFilter === c ? ' active' : '') + '" data-rs-course="' + esc(c) + '" aria-pressed="' + (rsCourseFilter === c ? 'true' : 'false') + '">' + esc(c) + '코스 <small>' + n + '</small></button>';
+      });
+      cchips.innerHTML = chtml;
+    }
+    // 🎯 담당 홀 고정(심판 패드 모드) 드롭다운: 전체 홀 보기 / (현재 코스의) 1홀 ~ NH
+    var sel = $('rsPadSelect');
+    if (sel) {
+      var ohtml = '<option value="0">전체 홀 보기</option>';
+      scope.forEach(function (h) { ohtml += '<option value="' + h.no + '">' + h.no + '홀</option>'; });
+      sel.innerHTML = ohtml;
+      sel.value = String(rsPadHole || 0);
+    }
+    var ph = $('rsPadHint');
+    if (ph) {
+      if (pad) ph.textContent = '🎯 ' + pad.no + '홀 심판 패드 모드 — 모든 선수 행에서 ' + pad.no + '홀(파' + pad.par + ')만 왕 큰 버튼으로 입력해요. 전송하면 다른 패드가 입력한 홀은 그대로 두고 ' + pad.no + '홀만 합쳐요.';
+      else ph.textContent = '홀별 심판 패드 9대를 쓰려면 담당 홀을 고르세요. 전송할 때 다른 패드가 먼저 입력한 홀 점수는 설어쓰지 않고 합쳐서 올려요.';
+    }
+    // ④ 선수 행 목록 (20명씩 페이지)
+    var list = rsFilteredList();
+    var pages = Math.max(1, Math.ceil(list.length / RS_PAGE_SIZE));
+    if (rsPage > pages) rsPage = pages;
+    if (rsPage < 1) rsPage = 1;
+    var start = (rsPage - 1) * RS_PAGE_SIZE;
+    var slice = list.slice(start, start + RS_PAGE_SIZE);
+    var box = $('rsList');
+    if (box) {
+      if (!roster.length) {
+        box.innerHTML = '<p class="empty-msg">아직 명단이 없어요.<br>위에서 엑셀(CSV) 파일을 올리거나 붙여넣으면<br>여기에 선수 이름이 세로로 나와요.</p>';
+      } else if (!slice.length) {
+        box.innerHTML = '<p class="empty-msg">조건에 맞는 선수가 없어요.</p>';
+      } else {
+        box.innerHTML = slice.map(function (x) { return rsItemHtml(x, scope, pad); }).join('');
+      }
+    }
+    var pi = $('rsPageInfo'); if (pi) pi.textContent = rsPage + ' / ' + pages + '쪽';
+    var prev = $('rsPagePrev'), next = $('rsPageNext');
+    if (prev) prev.disabled = rsPage <= 1;
+    if (next) next.disabled = rsPage >= pages;
+    var linfo = $('rsListInfo');
+    if (linfo) linfo.textContent = list.length ? ('검색 ' + list.length.toLocaleString() + '명 · ' + (start + 1) + '~' + Math.min(start + RS_PAGE_SIZE, list.length) + ' 표시') : '';
+    // ③ 실시간 배지 · 전광판 방 입력 인원
+    updateRsEnteredCounts();
+  }
+
+  function updateRsEnteredCounts() {
+    var n = rsEnteredCount();
+    var b = $('rsEnteredBadge');
+    if (b) { b.textContent = n + '명 입력됨'; b.className = 'rs-entered-badge' + (n > 0 ? '' : ' zero'); }
+    var rc = $('roomEnteredCnt');
+    if (rc) rc.textContent = n + '명 입력됨';
+  }
+
+  function rsItemEl(key) {
+    var items = document.querySelectorAll('#rsList .rs-item');
+    for (var i = 0; i < items.length; i++) if (items[i].getAttribute('data-rs-key') === key) return items[i];
+    return null;
+  }
+
+  function rsHoleIndex(holeNo) {
+    var holes = rsHoles();
+    for (var i = 0; i < holes.length; i++) if (holes[i].no === holeNo) return i;
+    return -1;
+  }
+
+  // − / + 한 타씩 (0 = 아직 안 넣음)
+  function stepRosterScore(key, holeNo, delta) {
+    if (rsHoleIndex(holeNo) < 0) return null;
+    var sc = rosterScores[key] || {};
+    var cur = parseInt(sc[holeNo], 10) || 0;
+    var nv = cur + delta;
+    if (nv < 0) nv = 0;
+    if (nv > MAX_SCORE) nv = MAX_SCORE;
+    if (nv > 0) sc[holeNo] = nv; else delete sc[holeNo];
+    if (Object.keys(sc).length) rosterScores[key] = sc; else delete rosterScores[key];
+    saveRosterScores();
+    updateRosterScoreDom(key);
+    return nv;
+  }
+
+  // 값 직접 설정(테스트·복원용) · 0 이하면 비움
+  function setRosterScore(key, holeNo, value) {
+    if (rsHoleIndex(holeNo) < 0) return null;
+    var v = parseInt(value, 10);
+    if (!(v > 0)) {
+      if (rosterScores[key]) {
+        delete rosterScores[key][holeNo];
+        if (!Object.keys(rosterScores[key]).length) delete rosterScores[key];
+      }
+    } else {
+      if (!rosterScores[key]) rosterScores[key] = {};
+      rosterScores[key][holeNo] = Math.min(MAX_SCORE, v);
+    }
+    saveRosterScores();
+    updateRosterScoreDom(key);
+    return rosterScores[key] ? (rosterScores[key][holeNo] || 0) : 0;
+  }
+
+  function updateRosterScoreDom(key) {
+    var holes = rsHoles();
+    var scope = rsScopeHoles(holes);
+    var item = rsItemEl(key);
+    if (item) {
+      var s = rsSummary(key, scope);
+      var sc = rosterScores[key] || {};
+      for (var i = 0; i < holes.length; i++) {
+        var h = holes[i];
+        var v = parseInt(sc[h.no], 10) || 0;
+        var val = item.querySelector('[data-rs-val="' + h.no + '"]');
+        if (val) { val.textContent = v > 0 ? String(v) : '–'; val.className = 'rs-val' + (v > 0 ? '' : ' empty'); }
+        var cell = item.querySelector('[data-rs-cell="' + h.no + '"]');
+        if (cell) cell.classList.toggle('done', v > 0);
+      }
+      var tot = item.querySelector('[data-rs-total]');
+      if (tot) tot.innerHTML = '<b>' + (s.count ? s.strokes : '–') + '</b><small>타</small>';
+      var pr = item.querySelector('[data-rs-prog]'); if (pr) pr.textContent = s.count + '/' + scope.length + '홀';
+      var df = item.querySelector('[data-rs-diff]');
+      if (df) { df.textContent = s.count ? fmtDiff(s.diff) : '–'; df.className = 'rs-diff ' + (s.count ? diffClass(s.diff) : 'none'); }
+    }
+    updateRsEnteredCounts();
+  }
+
+  // 홀별 입력 펼침/접기 (아코디언)
+  function toggleRsOpen(key) {
+    var holes = rsHoles();
+    var scope = rsScopeHoles(holes);
+    var open = !rsOpen[key];
+    if (open) rsOpen[key] = true; else delete rsOpen[key];
+    var item = rsItemEl(key);
+    if (!item) return open;
+    var box = item.querySelector('[data-rs-holes]');
+    var btn = item.querySelector('[data-rs-toggle]');
+    if (box) {
+      if (open) {
+        var p = null;
+        for (var i = 0; i < roster.length; i++) if (rsKeyOf(roster[i]) === key) { p = roster[i]; break; }
+        box.innerHTML = rsHolesHtml({ p: p || { name: '', no: '' }, i: 0, key: key }, scope);
+      } else {
+        box.innerHTML = '';
+      }
+      box.classList.toggle('hidden', !open);
+    }
+    if (btn) {
+      btn.textContent = open ? '접기 ▴' : '홀별 입력 ▾';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    return open;
+  }
+
+  function setRsGroupFilter(g) {
+    rsGroupFilter = g || 'ALL';
+    rsPage = 1;
+    renderRosterScores();
+    return rsGroupFilter;
+  }
+  // 코스 필터(A/B/C/D) — 바뀌면 담당 홀이 범위 밖일 때 자동으로 '전체 홀 보기'로
+  function setRsCourseFilter(c) {
+    var v = String(c == null ? 'ALL' : c).toUpperCase();
+    var courses = rsCourses(rsHoles());
+    rsCourseFilter = courses.indexOf(v) >= 0 ? v : 'ALL';
+    rsOpen = {};
+    rsPage = 1;
+    renderRosterScores();
+    return rsCourseFilter;
+  }
+  // 🎯 담당 홀 고정(심판 패드 모드) — 0 = 전체 홀 보기
+  function setRsPadHole(n) {
+    n = parseInt(n, 10) || 0;
+    if (n > 0) {
+      var ok = false, sc = rsScopeHoles(rsHoles());
+      for (var i = 0; i < sc.length; i++) if (sc[i].no === n) { ok = true; break; }
+      n = ok ? n : 0;
+    }
+    rsPadHole = n;
+    rsOpen = {};
+    rsPage = 1;
+    renderRosterScores();
+    return rsPadHole;
+  }
+  function setRsQuery(q) {
+    rsQuery = String(q == null ? '' : q);
+    rsPage = 1;
+    renderRosterScores();
+    return rsQuery;
+  }
+  function setRsPage(n) {
+    rsPage = Number(n) || 1;
+    renderRosterScores();
+    return rsPage;
+  }
+
+  /**
+   * 대회 명단 세로 스코어표 → tournament_scores rows (본체 v18.1 과 100% 동일 payload)
+   *  · 🎯 담당 홀 고정(심판 패드 모드)이면 그 홀만 · 코스 필터가 있으면 그 코스 홀만 담아 보낸다
+   *    (서버의 다른 패드 홀 점수는 sendRosterScoresToBoard 에서 병합·보존)
+   */
+  function buildRosterScoreboardRows(code) {
+    var holes = rsHoles();
+    var scope = rsActiveHoles(holes);
+    var fullPar = holes.reduce(function (a, h) { return a + h.par; }, 0);
+    var entered = [];
+    roster.forEach(function (p, i) {
+      var key = rsKeyOf(p);
+      var sum = rsSummary(key, scope);
+      if (sum.count > 0) entered.push({ p: p, i: i, key: key, sum: sum });
+    });
+    // 동명이인은 (번호)를 붙여 room_code,player_name upsert 충돌을 막는다
+    var nameCount = {};
+    entered.forEach(function (x) { var nm = String(x.p.name).trim(); nameCount[nm] = (nameCount[nm] || 0) + 1; });
+    var now = new Date().toISOString();
+    return entered.map(function (x) {
+      var sc = rosterScores[x.key] || {};
+      var holeList = [];
+      scope.forEach(function (h) {
+        var v = parseInt(sc[h.no], 10);
+        if (v > 0) holeList.push({ no: h.no, par: h.par, strokes: v, course: h.course, hole: h.inCourse });
+      });
+      var nm = String(x.p.name).trim();
+      if (nameCount[nm] > 1) nm = nm + ' (' + String(x.p.no || (x.i + 1)) + ')';
+      return {
+        room_code: code,
+        player_name: nm,
+        group_name: x.p.group || 'A조',
+        total_strokes: x.sum.strokes,
+        total_par: fullPar,
+        holes_done: x.sum.count,
+        holes_json: {
+          v: 1, holes: holeList, holes_done: x.sum.count,
+          played_par: x.sum.playedPar, total_par: fullPar, room_holes: holes.length
+        },
+        updated_at: now
+      };
+    });
+  }
+
+  // ===========================================================================
+  // 10-C. 전광판 전송 병합 · 안정화 (v3.1 — 본체 v18.1 공용 규격)
+  //   · 전송 전에 서버의 (room_code, player_name) 기존 holes_json 을 먼저 GET
+  //   · 이번 패드에 입력된 홀(strokes>0)만 갱신하고 다른 패드 홀은 100% 보존
+  //   · total_strokes · holes_done · played_par 재계산 → upsert → 실패 시 GET→PATCH/POST 폴백
+  //   · 실패하면 HTTP 상태 · 코드 · 서버 메시지를 그대로 표시
+  // ===========================================================================
+  function parseHolesJsonAny(raw) {
+    if (raw == null) return null;
+    var v = raw;
+    if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { return null; } }
+    if (!v || typeof v !== 'object') return null;
+    var arr = Array.isArray(v) ? v : (Array.isArray(v.holes) ? v.holes : null);
+    if (!arr) return null;
+    var out = [];
+    arr.forEach(function (h, i) {
+      if (!h || typeof h !== 'object') return;
+      var strokes = parseInt(h.strokes != null ? h.strokes : (h.s != null ? h.s : h.score), 10);
+      if (!(strokes > 0)) return;
+      var no = parseInt(h.no != null ? h.no : (h.hole != null ? h.hole : (h.h != null ? h.h : i + 1)), 10) || (i + 1);
+      var par = parseInt(h.par, 10) || 0;
+      var item = { no: no, par: par, strokes: strokes };
+      if (h.course) item.course = String(h.course);
+      if (h.hole != null && !isNaN(Number(h.hole))) item.hole = Number(h.hole);
+      out.push(item);
+    });
+    return { v: Number(v.v) || 1, holes: out, room_holes: Number(v.room_holes) || 0 };
+  }
+
+  // 기존 holes_json + 이번에 입력된 홀을 병합 — 다른 패드가 먼저 넣은 홀은 그대로 둔다
+  function mergeScoreRow(incoming, existingRow, holes) {
+    holes = holes || rsHoles();
+    var defByNo = {};
+    holes.forEach(function (h) { defByNo[h.no] = h; });
+    var map = {};
+    var ex = parseHolesJsonAny(existingRow && existingRow.holes_json);
+    if (ex) ex.holes.forEach(function (h) { map[h.no] = h; });
+    incoming.holes_json.holes.forEach(function (h) { map[h.no] = h; });
+    var list = Object.keys(map).map(function (k) { return map[k]; }).filter(function (h) { return h && h.strokes > 0; });
+    list.forEach(function (h) {
+      var d = defByNo[h.no];
+      if (d) {
+        if (!h.course) h.course = d.course;
+        if (h.hole == null) h.hole = d.inCourse;
+        if (!(h.par > 0)) h.par = d.par;
+      }
+    });
+    list.sort(function (a, b) { return a.no - b.no; });
+    var strokes = 0, playedPar = 0;
+    list.forEach(function (h) { strokes += h.strokes; playedPar += (h.par || 0); });
+    var fullPar = holes.reduce(function (a, h) { return a + h.par; }, 0);
+    var maxNo = list.length ? list[list.length - 1].no : 0;
+    var roomHoles = Math.max(holes.length, Number(incoming.holes_json.room_holes) || 0, ex ? (ex.room_holes || 0) : 0, maxNo);
+    return Object.assign({}, incoming, {
+      total_strokes: strokes,
+      total_par: fullPar,
+      holes_done: list.length,
+      holes_json: { v: 1, holes: list, holes_done: list.length, played_par: playedPar, total_par: fullPar, room_holes: roomHoles }
+    });
+  }
+
+  // 방의 현재 tournament_scores 전부 (id · 기존 holes_json 포함) — holes_json 컬럼이 없으면 자동으로 빼고 조회
+  function fetchRoomScores(code) {
+    var base = { room_code: 'eq.' + code, order: 'player_name.asc', limit: 1000 };
+    var withHoles = Object.assign({ select: 'id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at,holes_json' }, base);
+    return sbSelect('tournament_scores', withHoles).catch(function (err) {
+      if (!isHolesJsonMissingErr(err)) throw err;
+      return sbSelect('tournament_scores', Object.assign({ select: 'id,room_code,player_name,group_name,total_strokes,total_par,holes_done,updated_at' }, base));
+    });
+  }
+
+  // 오류를 숨기지 않는다: 실제 HTTP 상태 · 코드 · 서버 메시지까지 표시
+  function scoreErrText(err, fallback) {
+    var base = errText(err, fallback);
+    var bits = [];
+    if (err && typeof err.status === 'number' && err.status > 0) bits.push('HTTP ' + err.status);
+    if (err && err.code) bits.push('코드 ' + err.code);
+    if (err && err.message) bits.push(String(err.message));
+    if (!bits.length) return base;
+    return base + ' [' + bits.join(' · ') + ']';
+  }
+
+  function dedupeRowsByName(rows) {
+    var by = {}, order = [];
+    (rows || []).forEach(function (r) {
+      var k = String(r.player_name);
+      if (!by[k]) order.push(k);
+      by[k] = r;
+    });
+    return order.map(function (k) { return by[k]; });
+  }
+
+  // 행별 폴백: 기존 행은 PATCH(id) · 없는 행은 POST — 어떤 실패에도 100% 저장되게
+  function fallbackSaveTournamentScores(rows) {
+    var code = rows[0].room_code;
+    return fetchRoomScores(code).then(function (existing) {
+      var byName = {};
+      (existing || []).forEach(function (r) { if (r && r.player_name) byName[String(r.player_name)] = r; });
+      var chain = Promise.resolve();
+      var saved = 0, patched = 0, inserted = 0;
+      rows.forEach(function (row) {
+        chain = chain.then(function () {
+          var ex = byName[row.player_name];
+          function trySave(useHoles) {
+            var body = Object.assign({}, row);
+            if (!useHoles) delete body.holes_json;
+            if (ex && ex.id) {
+              var patch = Object.assign({}, body);
+              delete patch.room_code; delete patch.player_name;
+              return sbRequest('tournament_scores', { method: 'PATCH', params: { id: 'eq.' + ex.id }, body: patch, prefer: 'return=representation' })
+                .then(function () { saved++; patched++; });
+            }
+            return sbInsert('tournament_scores', body).then(function () { saved++; inserted++; });
+          }
+          return trySave(true).catch(function (e) {
+            if (isHolesJsonMissingErr(e)) return trySave(false);
+            throw e;
+          });
+        });
+      });
+      return chain.then(function () { return { saved: saved, patched: patched, inserted: inserted, via: 'patch-post' }; });
+    });
+  }
+
+  // 1) 본체와 같은 한 번의 upsert(200행 이하) → 실패하면 2) GET→PATCH/POST 폴백
+  function saveTournamentScoreRows(rows) {
+    rows = dedupeRowsByName(rows);
+    if (!rows.length) return Promise.resolve({ saved: 0, via: 'none' });
+    var CHUNK = 200;
+    function bulk() {
+      if (rows.length <= CHUNK) return upsertTourScores(rows);
+      var chain = Promise.resolve();
+      for (var i = 0; i < rows.length; i += CHUNK) {
+        (function (part) { chain = chain.then(function () { return upsertTourScores(part); }); })(rows.slice(i, i + CHUNK));
+      }
+      return chain;
+    }
+    return bulk().then(function () {
+      return { saved: rows.length, via: rows.length <= CHUNK ? 'upsert' : 'upsert-batch' };
+    }).catch(function (firstErr) {
+      return fallbackSaveTournamentScores(rows).then(function (res) {
+        res.firstErr = firstErr;
+        return res;
+      }).catch(function (secondErr) {
+        secondErr.firstError = firstErr;
+        throw secondErr;
+      });
+    });
+  }
+
+  // 📡 입력된 선수 전체 → TV 전광판 전송
+  //   · 지금 패드 범위(전체 홀 · 코스 필터 · 담당 홀 고정)의 홀만 서버 기존 기록에 병합
+  //   · 필터·페이지와 무관하게 입력된 선수 전원
+  function sendRosterScoresToBoard() {
+    var code = normalizeCode(room.code);
+    if (!isValidCode(code)) {
+      var m0 = '먼저 아래 [📡 본체 TV 전광판 연동]에서 6자리 방 코드를 불러오거나 대회방을 만들어 주세요.';
+      if ($('rsMsg')) $('rsMsg').textContent = '⚠️ ' + m0;
+      showToast('먼저 [명단·전광판] 탭 아래에서 방 코드를 넣거나 대회방을 만들어 주세요.', 'warn');
+      var rc = $('roomCard');
+      if (rc && rc.scrollIntoView) rc.scrollIntoView({ block: 'start' });
+      var ci = $('roomCodeInput'); if (ci) ci.focus();
+      return Promise.resolve({ ok: false, reason: 'NO_ROOM' });
+    }
+    var rows = buildRosterScoreboardRows(code);
+    if (!rows.length) {
+      var pm = rsPadHole
+        ? '⚠️ ' + rsPadHole + '홀에 입력된 선수가 없어요. 담당 홀(' + rsPadHole + '홀) 타수를 1개 이상 입력해 주세요.'
+        : '⚠️ 입력된 타수가 없어요. 선수 이름 옆 [홀별 입력 ▾]을 눌러 타수를 넣어 주세요.';
+      if ($('rsMsg')) $('rsMsg').textContent = pm;
+      showToast('먼저 대회 명단 세로 스코어표에 타수를 입력해 주세요.', 'warn');
+      return Promise.resolve({ ok: false, reason: 'NO_SCORES' });
+    }
+    var holes = rsHoles();
+    var btn = $('rsSendBtn');
+    if (btn) btn.disabled = true;
+    if ($('rsMsg')) $('rsMsg').textContent = '기존 전광판 기록을 불러와 합치는 중…';
+    return fetchRoomScores(code).then(function (existing) {
+      var byName = {};
+      (existing || []).forEach(function (r) { if (r && r.player_name) byName[String(r.player_name)] = r; });
+      var merged = rows.map(function (r) { return mergeScoreRow(r, byName[r.player_name], holes); });
+      if ($('rsMsg')) $('rsMsg').textContent = '전광판으로 보내는 중…';
+      return saveTournamentScoreRows(merged).then(function (saveRes) {
+        return { merged: merged, saveRes: saveRes };
+      });
+    }).then(function (out) {
+      var merged = out.merged;
+      var scopeTxt = rsPadHole ? (rsPadHole + '홀만 병합') : (rsCourseFilter !== 'ALL' ? (rsCourseFilter + '코스만 병합') : '전체 홀 병합');
+      var doneMsg = '✅ ' + merged.length + '명을 전광판(' + code + ')에 올렸어요! (다른 패드 홀 점수 보존 · ' + scopeTxt + ')';
+      if ($('rsMsg')) $('rsMsg').textContent = doneMsg;
+      if ($('roomMsg')) $('roomMsg').textContent = doneMsg;
+      var f = merged[0];
+      showToast('📡 ' + f.player_name + '님 ' + f.total_strokes + '타' + (merged.length > 1 ? ' 외 ' + (merged.length - 1) + '명' : '') + ' 전광판 전송 완료! (코드 ' + code + ')', 'ok');
+      return { ok: true, sent: merged.length, code: code, rows: merged, via: out.saveRes.via };
+    }).catch(function (err) {
+      var m = scoreErrText(err, '타수를 전송하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      if (err && err.code === '23503') m = '그 코드의 대회방이 아직 없어요. 대회방을 먼저 만들거나 코드를 확인해 주세요. [' + m + ']';
+      if ($('rsMsg')) $('rsMsg').textContent = '⚠️ ' + m;
+      showToast('전광판 전송 실패: ' + m, 'err');
+      return { ok: false, error: err, message: m };
+    }).then(function (res) {
+      if (btn) btn.disabled = false;
+      return res;
+    });
+  }
+
+  // 📤 방 명단 올리기 (초기 0타 등록) — 모든 심판 패드가 방 불러오기만으로 36명 이름을 받게
+  function registerRosterToRoom() {
+    var code = normalizeCode(room.code);
+    if (!isValidCode(code)) {
+      var mm = '⚠️ 먼저 6자리 대회방 코드를 불러오거나 대회방을 만들어 주세요.';
+      if ($('roomMsg')) $('roomMsg').textContent = mm;
+      showToast('먼저 대회방 코드를 넣거나 대회방을 만들어 주세요.', 'warn');
+      return Promise.resolve({ ok: false, reason: 'NO_ROOM' });
+    }
+    if (!roster.length) {
+      if ($('roomMsg')) $('roomMsg').textContent = '⚠️ 먼저 엑셀(CSV)로 선수 명단을 등록해 주세요.';
+      showToast('먼저 명단을 등록해 주세요.', 'warn');
+      return Promise.resolve({ ok: false, reason: 'NO_ROSTER' });
+    }
+    var holes = rsHoles();
+    var fullPar = holes.reduce(function (a, h) { return a + h.par; }, 0);
+    var now = new Date().toISOString();
+    var nameCount = {};
+    roster.forEach(function (p) { var nm = String(p.name).trim(); nameCount[nm] = (nameCount[nm] || 0) + 1; });
+    var rows = roster.map(function (p, i) {
+      var nm = String(p.name).trim();
+      if (nameCount[nm] > 1) nm = nm + ' (' + String(p.no || (i + 1)) + ')';
+      return {
+        room_code: code, player_name: nm, group_name: p.group || 'A조',
+        total_strokes: 0, total_par: fullPar, holes_done: 0,
+        holes_json: { v: 1, holes: [], holes_done: 0, played_par: 0, total_par: fullPar, room_holes: holes.length },
+        updated_at: now
+      };
+    });
+    var btn = $('roomRegisterBtn');
+    if (btn) btn.disabled = true;
+    if ($('roomMsg')) $('roomMsg').textContent = '방에 명단을 올리는 중…';
+    return fetchRoomScores(code).then(function (existing) {
+      var have = {};
+      (existing || []).forEach(function (r) { if (r && r.player_name) have[String(r.player_name)] = r; });
+      var todo = rows.filter(function (r) { return !have[r.player_name]; });
+      var skipped = rows.length - todo.length;
+      if (!todo.length) {
+        var msg0 = '✅ 이미 ' + rows.length + '명 전원이 방(' + code + ')에 등록돼 있어요. 기존 점수는 그대로 두었어요.';
+        if ($('roomMsg')) $('roomMsg').textContent = msg0;
+        showToast('이미 방 명단이 올라가 있어요.', 'ok');
+        return { ok: true, registered: 0, skipped: skipped, code: code };
+      }
+      return saveTournamentScoreRows(todo).then(function (saveRes) {
+        var msg = '✅ 방 명단 ' + todo.length + '명을 올렸어요!' + (skipped ? ' (이미 있던 ' + skipped + '명은 점수 그대로 유지)' : '') + ' 이제 다른 패드는 [불러오기]만 누르면 이름·조를 받아요.';
+        if ($('roomMsg')) $('roomMsg').textContent = msg;
+        showToast('📤 방 명단 ' + todo.length + '명 등록 완료! (코드 ' + code + ')', 'ok');
+        return { ok: true, registered: todo.length, skipped: skipped, code: code, via: saveRes.via };
+      });
+    }).catch(function (err) {
+      var m = scoreErrText(err, '방 명단을 올리지 못했어요. 잠시 후 다시 시도해 주세요.');
+      if ($('roomMsg')) $('roomMsg').textContent = '⚠️ ' + m;
+      showToast('방 명단 등록 실패: ' + m, 'err');
+      return { ok: false, error: err, message: m };
+    }).then(function (res) {
+      if (btn) btn.disabled = false;
+      return res;
+    });
+  }
+
+  // 🔄 방 불러오기 → 그 방의 등록 선수(이름·group_name·기존 holes_json)를 명단·세로 스코어표에 자동으로
+  function syncRosterFromRoom(code) {
+    return fetchRoomScores(code).then(function (rows) {
+      rows = Array.isArray(rows) ? rows : [];
+      if (!rows.length) return { loaded: 0, scored: 0 };
+      var newRoster = [], newScores = {}, seen = {};
+      rows.forEach(function (r, i) {
+        var nm = String((r && r.player_name) || '').trim();
+        if (!nm) return;
+        var p = { no: String(i + 1), name: nm.slice(0, 30), club: '', group: normGroup(r.group_name), auto: false };
+        var key = rsKeyOf(p);
+        if (seen[key]) return;
+        seen[key] = true;
+        newRoster.push(p);
+        var hj = parseHolesJsonAny(r.holes_json);
+        if (hj && hj.holes.length) {
+          var one = {};
+          hj.holes.forEach(function (h) { if (h.strokes > 0) one[String(h.no)] = h.strokes; });
+          if (Object.keys(one).length) newScores[key] = one;
+        }
+      });
+      if (!newRoster.length) return { loaded: 0, scored: 0 };
+      roster = normalizeRoster(newRoster);
+      var remapped = {};
+      roster.forEach(function (p) { var k = rsKeyOf(p); if (newScores[k]) remapped[k] = newScores[k]; });
+      rosterScores = remapped;
+      rosterPage = 1; rosterQuery = ''; rsPage = 1; rsGroupFilter = 'ALL'; rsQuery = '';
+      var se = $('rosterSearch'); if (se) se.value = '';
+      var rse = $('rsSearch'); if (rse) rse.value = '';
+      saveRoster(); saveRosterScores();
+      renderRoster(); renderRoom();
+      return { loaded: roster.length, scored: Object.keys(remapped).length };
+    }).catch(function (err) {
+      return { loaded: 0, scored: 0, error: scoreErrText(err, '선수 명단을 내려받지 못했어요.') };
+    });
+  }
+
+  /** 📊 대회 성적 CSV (전체 순위 정렬 · 홀별 타수 + 파 대비) */
+  function buildRosterScoresCsv() {
+    var holes = rsHoles();
+    var ranked = rsRankedAll();
+    var fullPar = holes.reduce(function (a, h) { return a + h.par; }, 0);
+    var rows = [];
+    rows.push(['파크골프 초간단 스코어 — 대회 성적']);
+    rows.push(['날짜', dateYmd()]);
+    rows.push(['구장', venueName()]);
+    rows.push(['홀수', holes.length + '홀']);
+    rows.push(['전체 기준파', fullPar]);
+    rows.push(['대회방', isValidCode(room.code) ? room.code : '']);
+    rows.push([]);
+    var head = ['순위', '번호', '이름', '소속클럽', '조', '진행홀', '총타수', '기준파', '파대비'];
+    holes.forEach(function (h) { head.push(h.no + 'H'); });
+    rows.push(head);
+    var parRow = ['', '', '', '', '', '', '', '', 'Par'];
+    holes.forEach(function (h) { parRow.push(h.par); });
+    rows.push(parRow);
+    ranked.forEach(function (x) {
+      var sc = rosterScores[x.key] || {};
+      var r = [x.rank, x.p.no || '', x.p.name, x.p.club || '', x.p.group || '', x.sum.count + '/' + holes.length, x.sum.strokes, x.sum.playedPar, fmtDiff(x.sum.diff)];
+      holes.forEach(function (h) { var v = parseInt(sc[h.no], 10); r.push(v > 0 ? v : ''); });
+      rows.push(r);
+    });
+    return '\uFEFF' + toCsv(rows);
+  }
+
+  function downloadRosterScoresCsv() {
+    if (!rsRankedAll().length) { showToast('먼저 대회 명단 세로 스코어표에 타수를 입력해 주세요.', 'warn'); return Promise.resolve({ ok: false }); }
+    return exportTextFile('khslab-parkgolf-tour-scores-' + fileStamp() + '.csv', buildRosterScoresCsv(), {
+      mime: 'text/csv;charset=utf-8',
+      shareTitle: '파크골프 대회 성적 CSV',
+      copyLabel: '대회 성적 CSV 내용 복사',
+      okMsg: '📤 대회 성적 CSV 저장/공유 창을 열었어요!',
+      webMsg: '⬇ 대회 성적 CSV 저장을 시작했어요!'
+    });
+  }
+
+  // 🏅 순위 자동 정렬 보기 (전체 순위 / 조별 순위) — 본체 전광판 순위와 같은 정렬
+  function rsRankRowsHtml(mode) {
+    var holes = rsHoles();
+    var ranked = rsRankedAll();
+    if (!ranked.length) return '<p class="rs-rank-empty">아직 입력된 타수가 없어요.</p>';
+    var medals = ['🥇', '🥈', '🥉'];
+    function rowHtml(x, rank) {
+      return '<div class="rs-rank-row" data-rs-rank="' + rank + '" data-rs-rank-key="' + esc(x.key) + '">' +
+        '<span class="rs-rank-no">' + (rank <= 3 ? medals[rank - 1] : rank + '위') + '</span>' +
+        '<span class="rs-rank-who"><span class="rs-rank-name">' + esc(x.p.name) + '</span>' +
+          (x.p.group ? '<span class="rs-rank-grp">' + esc(x.p.group) + '</span>' : '') +
+          '<span class="rs-rank-holes">' + x.sum.count + '/' + holes.length + '홀</span></span>' +
+        '<span class="rs-rank-sc">' + x.sum.strokes + '타</span>' +
+        '<em class="rs-rank-diff ' + diffClass(x.sum.diff) + '">' + fmtDiff(x.sum.diff) + '</em>' +
+      '</div>';
+    }
+    if (mode !== 'group') {
+      return '<div class="rs-rank-head">🏅 전체 순위 · ' + ranked.length + '명</div>' + ranked.map(function (x) { return rowHtml(x, x.rank); }).join('');
+    }
+    var by = {}, order = [];
+    ranked.forEach(function (x) { var g = rsGroupOf(x.p); if (!by[g]) { by[g] = []; order.push(g); } by[g].push(x); });
+    order.sort(function (a, b) { if (a === '미배정') return 1; if (b === '미배정') return -1; return cmpGroupLabel(a, b); });
+    return order.map(function (g) {
+      var arr = by[g];
+      arr.sort(function (a, b) { return (a.sum.diff - b.sum.diff) || (b.sum.count - a.sum.count) || (a.sum.strokes - b.sum.strokes) || cmpKoName(a.p.name, b.p.name); });
+      arr.forEach(function (x) {
+        x.rank = 1;
+        arr.forEach(function (y) { if (((y.sum.diff - x.sum.diff) || (x.sum.count - y.sum.count) || (x.sum.strokes - y.sum.strokes)) < 0) x.rank++; });
+      });
+      return '<div class="rs-rank-head" data-rs-rank-group="' + esc(g) + '">' + esc(g) + ' · ' + arr.length + '명</div>' + arr.map(function (x) { return rowHtml(x, x.rank); }).join('');
+    }).join('');
+  }
+
+  function openRosterRankModal() {
+    if (!rsRankedAll().length) { showToast('먼저 대회 명단 세로 스코어표에 타수를 입력해 주세요.', 'warn'); return false; }
+    rsRankMode = 'all';
+    openModal({
+      title: '🏅 대회 순위 보기',
+      body: '<div class="seg-row rs-rank-seg" id="rsRankSeg" role="group" aria-label="순위 보기">' +
+        '<button type="button" class="seg-btn active" data-rank-mode="all">전체 순위</button>' +
+        '<button type="button" class="seg-btn" data-rank-mode="group">조별 순위</button></div>' +
+        '<div id="rsRankBody"></div>',
+      actions: [{ label: '닫기' }]
+    });
+    var body = $('rsRankBody');
+    if (body) body.innerHTML = rsRankRowsHtml(rsRankMode);
+    var seg = $('rsRankSeg');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-rank-mode]') : null;
+      if (!b) return;
+      rsRankMode = b.getAttribute('data-rank-mode') === 'group' ? 'group' : 'all';
+      var bs = seg.querySelectorAll('.seg-btn');
+      for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i].getAttribute('data-rank-mode') === rsRankMode);
+      var rb = $('rsRankBody'); if (rb) rb.innerHTML = rsRankRowsHtml(rsRankMode);
+    });
+    return true;
+  }
+
+  // ===========================================================================
   // 11. Supabase 대회방 · TV 전광판 호환 (tournament_rooms · tournament_scores)
   // ===========================================================================
   function normalizeCode(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
@@ -3383,6 +4458,18 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
   function sbUpsert(table, row, onConflict) {
     return sbRequest(table, { method: 'POST', params: onConflict ? { on_conflict: onConflict } : undefined, body: row, prefer: 'resolution=merge-duplicates,return=representation' });
   }
+  // holes_json 컬럼이 아직 없는 서버(무중단 fallback) 판별 — 본체 v18.1 과 동일
+  function isHolesJsonMissingErr(err) {
+    if (!err) return false;
+    var d = err.detail && typeof err.detail === 'object' ? err.detail : {};
+    var code = String(err.code || d.code || '');
+    var msg = String(err.message || d.message || '');
+    if (code === 'PGRST204' || code === '42703') return true;
+    return /holes_json/i.test(msg) && /(does not exist|not exist|could not find|schema cache|column|컬럼)/i.test(msg);
+  }
+  function stripHolesJson(rows) {
+    return rows.map(function (r) { var c = Object.assign({}, r); delete c.holes_json; return c; });
+  }
   function errText(err, fallback) {
     var st = err && err.status;
     var code = err && err.code;
@@ -3400,7 +4487,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     if (codeInput && document.activeElement !== codeInput) codeInput.value = has ? room.code : (codeInput.value || '');
     if (linkBox) linkBox.classList.toggle('hidden', !has);
     if (has) {
-      if (status) status.innerHTML = '📡 연결된 대회방: <b>' + esc(room.title || '파크골프 대회') + '</b> · ' + esc(room.courseName || '구장 미정') + ' · ' + (room.holes || 18) + '홀 · 코드 <b class="gold">' + esc(room.code) + '</b>';
+      if (status) status.innerHTML = '📡 연결된 대회방: <b>' + esc(room.title || '파크골프 대회') + '</b> · ' + esc(room.courseName || '구장 미정') + ' · ' + (room.holes || 18) + '홀 · 코드 <b class="gold">' + esc(room.code) + '</b> · <span id="roomEnteredCnt" class="room-entered">' + rsEnteredCount() + '명 입력됨</span>';
       if ($('roomCodeBig')) $('roomCodeBig').textContent = room.code;
       if ($('roomLinkInput')) $('roomLinkInput').value = scoreboardUrl(room.code);
       if ($('roomOpenLink')) $('roomOpenLink').href = scoreboardUrl(room.code);
@@ -3424,13 +4511,27 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
         room = { code: r.code || code, title: r.title || '', courseName: r.course_name || '', holes: clampRoomHoles(r.holes) };
         saveRoom();
         renderRoom();
-        $('roomMsg').textContent = '✅ 대회방을 불러왔어요! 이제 [📡 전광판 전송]을 누르면 TV 전광판에 떠요.';
-        showToast('✅ 대회방 ' + room.code + ' 불러오기 완료!', 'ok');
-        return { ok: true, room: room };
+        $('roomMsg').textContent = '✅ 대회방을 불러왔어요! 선수 명단·기존 점수를 내려받는 중…';
+        // 🔄 패드 9대 명단 자동 공유: 그 방의 등록 선수(이름·조·기존 holes_json)를 명단·세로 스코어표에 채움
+        return syncRosterFromRoom(code).then(function (sync) {
+          if (sync && sync.error) {
+            $('roomMsg').textContent = '✅ 대회방(' + room.code + ')은 불러왔어요. 다만 선수 명단은 내려받지 못했어요: ' + sync.error;
+            showToast('✅ 대회방은 불러왔지만 명단 동기화에 실패했어요.', 'warn');
+          } else if (sync && sync.loaded > 0) {
+            $('roomMsg').textContent = '✅ 대회방 ' + room.code + ' · 등록 선수 ' + sync.loaded + '명과 기존 점수를 명단·세로 스코어표에 불러왔어요! 🎯 담당 홀을 고르고 입력한 뒤 [📡 전송]을 누르세요.';
+            showToast('✅ 대회방 ' + room.code + ' · 선수 ' + sync.loaded + '명 불러오기 완료!', 'ok');
+          } else {
+            $('roomMsg').textContent = '✅ 대회방을 불러왔어요! 아직 방에 등록된 선수가 없어요. 방장이 [📤 방 명단 올리기]를 누르면 모든 패드가 이름을 받아요.';
+            showToast('✅ 대회방 ' + room.code + ' 불러오기 완료!', 'ok');
+          }
+          return { ok: true, room: room, synced: sync };
+        });
       })
       .catch(function (err) {
-        $('roomMsg').textContent = errText(err, '대회방을 불러오지 못했어요.');
-        return { ok: false };
+        var m = scoreErrText(err, '대회방을 불러오지 못했어요.');
+        $('roomMsg').textContent = '⚠️ ' + m;
+        showToast('대회방 불러오기 실패: ' + m, 'err');
+        return { ok: false, error: err };
       });
   }
 
@@ -3456,13 +4557,17 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
           return { ok: true, room: room };
         })
         .catch(function (err) {
+          // 코드 충돌(409/23505) · 네트워크 오류 · 5xx 는 새 코드로 재시도
           if (err && (err.status === 409 || err.code === '23505')) return tryOnce();
+          if (err && (err.status === 0 || (err.status >= 500 && err.status < 600))) return tryOnce();
           throw err;
         });
     }
     return tryOnce().catch(function (err) {
-      $('roomMsg').textContent = errText(err, '대회방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
-      return { ok: false, error: err };
+      var m = scoreErrText(err, '대회방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+      $('roomMsg').textContent = '⚠️ ' + m;
+      showToast('대회방 만들기 실패: ' + m, 'err');
+      return { ok: false, error: err, message: m };
     });
   }
 
@@ -3509,11 +4614,7 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
 
   function upsertTourScores(rows) {
     return sbUpsert('tournament_scores', rows, 'room_code,player_name').catch(function (err) {
-      var msg = String((err && err.message) || '');
-      if (err && (err.code === 'PGRST204' || err.code === '42703' || /holes_json/.test(msg))) {
-        var stripped = rows.map(function (r) { var c = Object.assign({}, r); delete c.holes_json; return c; });
-        return sbUpsert('tournament_scores', stripped, 'room_code,player_name');
-      }
+      if (isHolesJsonMissingErr(err)) return sbUpsert('tournament_scores', stripHolesJson(rows), 'room_code,player_name');
       throw err;
     });
   }
@@ -3534,16 +4635,16 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     var rows = buildScoreboardRows(code);
     if (!rows.length) { showToast('먼저 스코어를 입력해 주세요.', 'warn'); return Promise.resolve({ ok: false }); }
     $('roomMsg').textContent = '전광판으로 보내는 중…';
-    return upsertTourScores(rows).then(function () {
+    return saveTournamentScoreRows(rows).then(function () {
       $('roomMsg').textContent = '✅ ' + rows.length + '명의 타수를 전광판(' + code + ')에 올렸어요!';
       showToast('📡 ' + rows.length + '명 전광판 전송 완료! (코드 ' + code + ')', 'ok');
       return { ok: true, sent: rows.length, code: code };
     }).catch(function (err) {
-      var m = errText(err, '타수를 전송하지 못했어요. 잠시 후 다시 시도해 주세요.');
-      if (err && err.code === '23503') m = '그 코드의 대회방이 아직 없어요. 대회방을 먼저 만들거나 코드를 확인해 주세요.';
+      var m = scoreErrText(err, '타수를 전송하지 못했어요. 잠시 후 다시 시도해 주세요.');
+      if (err && err.code === '23503') m = '그 코드의 대회방이 아직 없어요. 대회방을 먼저 만들거나 코드를 확인해 주세요. [' + m + ']';
       $('roomMsg').textContent = '⚠️ ' + m;
       showToast('전광판 전송 실패: ' + m, 'err');
-      return { ok: false, error: err };
+      return { ok: false, error: err, message: m };
     });
   }
 
@@ -3648,6 +4749,8 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
       renderSetup();
       renderHoles();
       renderRank();
+      renderRosterScores();
+      renderRoom();
     });
 
     // 선수 이름
@@ -3804,6 +4907,36 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     });
     $('roomSendBtn').addEventListener('click', sendScoresToBoard);
 
+    // v3: 대회 명단 세로 스코어표 — 조 필터 · 검색 · 페이지 · 홀별 −/+ · 전송 · CSV · 순위
+    $('rsGroupChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-rs-grp]') : null;
+      if (!b) return;
+      setRsGroupFilter(b.getAttribute('data-rs-grp'));
+    });
+    $('rsCourseChips').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-rs-course]') : null;
+      if (!b) return;
+      setRsCourseFilter(b.getAttribute('data-rs-course'));
+    });
+    $('rsPadSelect').addEventListener('change', function () { setRsPadHole(this.value); });
+    $('rsSearch').addEventListener('input', function () { setRsQuery(this.value || ''); });
+    $('rsPagePrev').addEventListener('click', function () { if (rsPage > 1) { rsPage--; renderRosterScores(); } });
+    $('rsPageNext').addEventListener('click', function () { rsPage++; renderRosterScores(); });
+    $('rsList').addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-rs-toggle],[data-rs-step]') : null;
+      if (!t) return;
+      if (t.getAttribute('data-rs-toggle') != null) { toggleRsOpen(t.getAttribute('data-rs-toggle')); return; }
+      var key = t.getAttribute('data-rs-key');
+      var holeNo = Number(t.getAttribute('data-hole'));
+      var delta = Number(t.getAttribute('data-rs-step'));
+      if (key && holeNo > 0 && (delta === 1 || delta === -1)) stepRosterScore(key, holeNo, delta);
+    });
+    $('rsSendBtn').addEventListener('click', sendRosterScoresToBoard);
+    $('rsCsvBtn').addEventListener('click', downloadRosterScoresCsv);
+    $('rsRankBtn').addEventListener('click', openRosterRankModal);
+
+    $('roomRegisterBtn').addEventListener('click', registerRosterToRoom);
+
     // 기록: 기준 선수 · 목록 버튼
     $('statPlayerSel').addEventListener('change', function () {
       settings.statPlayer = Number(this.value) || 0;
@@ -3885,6 +5018,19 @@ var VENUE_DB_RAW = [["c1","춘천 소양강파크골프장","강원",18,1,"강�
     computeStats: computeStats, backupObject: backupObject, restoreBackup: restoreBackup,
     normalizeCode: normalizeCode, isValidCode: isValidCode, genRoomCode: genRoomCode, scoreboardUrl: scoreboardUrl,
     buildScoreboardRows: buildScoreboardRows, sendScoresToBoard: sendScoresToBoard,
+    // v3: 대회 명단 세로 스코어표
+    LS_ROSTER_SCORES: LS_ROSTER_SCORES, RS_PAGE_SIZE: RS_PAGE_SIZE,
+    getRosterScores: function () { return rosterScores; }, getRosterScore: function (key) { return rosterScores[key] || {}; },
+    setRosterScore: setRosterScore, stepRosterScore: stepRosterScore, rsSummary: rsSummary,
+    rsKeyOf: rsKeyOf, rsHoles: rsHoles, rsEnteredCount: rsEnteredCount, rsRankedAll: rsRankedAll,
+    renderRosterScores: renderRosterScores, toggleRsOpen: toggleRsOpen, setRsGroupFilter: setRsGroupFilter, setRsQuery: setRsQuery, setRsPage: setRsPage,
+    setRsCourseFilter: setRsCourseFilter, setRsPadHole: setRsPadHole, rsCourses: rsCourses, rsScopeHoles: rsScopeHoles, rsPadDef: rsPadDef, rsActiveHoles: rsActiveHoles,
+    getRsState: function () { return { group: rsGroupFilter, course: rsCourseFilter, padHole: rsPadHole, query: rsQuery, page: rsPage, open: Object.keys(rsOpen), rankMode: rsRankMode }; },
+    buildRosterScoreboardRows: buildRosterScoreboardRows, sendRosterScoresToBoard: sendRosterScoresToBoard,
+    parseHolesJsonAny: parseHolesJsonAny, mergeScoreRow: mergeScoreRow, fetchRoomScores: fetchRoomScores, saveTournamentScoreRows: saveTournamentScoreRows,
+    registerRosterToRoom: registerRosterToRoom, syncRosterFromRoom: syncRosterFromRoom, scoreErrText: scoreErrText,
+    buildRosterScoresCsv: buildRosterScoresCsv, downloadRosterScoresCsv: downloadRosterScoresCsv,
+    openRosterRankModal: openRosterRankModal, rsRankRowsHtml: rsRankRowsHtml,
     enterRoom: enterRoom, createRoom: createRoom,
     exportTextFile: exportTextFile, exportPngDataUrl: exportPngDataUrl, shareText: shareText, isNativePlatform: isNativePlatform,
     toCsv: toCsv, csvCell: csvCell, clone: clone,

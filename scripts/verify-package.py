@@ -177,6 +177,13 @@ def main():
             ("웹 <a download> 폴백", "a.download = filename" in html),
             ("텍스트 복사창 폴백", "function openCopyModal" in html and "copyFallbackText" in html),
             ("본체 앱 안내 카드", "구장 903곳" in html and "com.khslab.parkgolf" in html),
+            ("v3 대회 명단 세로 스코어표(고정 용어·저장 키)", "📝 대회 명단 세로 스코어표" in html and "pg_roster_scores" in html and "입력된 선수 전체 → TV 전광판 전송" in html and "대회 성적 CSV 저장" in html and "이름 · 클럽 검색" in html),
+            ("v3 조 필터·20명 페이지·홀별 −/+ 입력", "rsGroupChips" in html and "RS_PAGE_SIZE = 20" in html and "홀별 입력 ▾" in html and "접기 ▴" in html and "rs-step-btn" in html and "미배정" in html),
+            ("v3 본체 v18.1 동일 payload(holes_json course·hole·played_par·room_holes)", "played_par" in html and "room_holes" in html and "course: h.course, hole: h.inCourse" in html and "resolution=merge-duplicates,return=representation" in html),
+            ("v3 순위 보기(전체·조별) · 방 입력 인원 표시", "openRosterRankModal" in html and "전체 순위" in html and "조별 순위" in html and "roomEnteredCnt" in html and "명 입력됨" in html),
+            ("v3.1 심판 패드 모드 · 코스 필터", "🎯 담당 홀 고정 (심판 패드 모드)" in html and "전체 홀 보기" in html and "rsCourseChips" in html and "전체 코스" in html and "rs-pad-box" in html and "rs-step-pad" in html),
+            ("v3.1 병합 전송 · GET→PATCH/POST 폴백 · 실제 오류 표시", "function mergeScoreRow" in html and "function fetchRoomScores" in html and "function fallbackSaveTournamentScores" in html and "function scoreErrText" in html and "method: 'PATCH'" in html and "isHolesJsonMissingErr" in html),
+            ("v3.1 방 명단 자동 공유", "방 명단 올리기 (초기 0타 등록)" in html and "function registerRosterToRoom" in html and "function syncRosterFromRoom" in html and "room_code: 'eq.' + code" in html),
         ]
         for name, cond in must:
             if cond:
