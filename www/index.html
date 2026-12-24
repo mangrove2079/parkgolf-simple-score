@@ -7,9 +7,10 @@
 <meta name="description" content="파크골프 초간단 스코어 v3.1 — 어르신을 위한 왕 큰 글씨 4인 스코어카드, 전국 야외 파크골프장 575곳 홀별 Par 자동, ✏️ 직접 입력, 최대 1,000명 대회 명단·엑셀 업로드, 조 편성 자동 뽑기, 📝 대회 명단 세로 스코어표(홀별 −/+ 입력·🎯 심판 패드 모드·병합 전송·대회 성적 CSV), 인증샷 PNG. KHS_LAB 국민건강안전연구소">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="파크스코어">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:,">
-<title>파크골프 초간단 스코어 · KHS_LAB</title>
+<title>파크스코어 · 파크골프 초간단 스코어</title>
 <style>
 /* ==========================================================================
    파크골프 초간단 스코어 — KHS_LAB 딥에메랄드 #0B3D2E · 골드 #D4AF37 · 크림 #F8F4E8
@@ -65,7 +66,13 @@ button:active{filter:brightness(.96);}
 }
 .hd-left{min-width:0;}
 .hd-brand{font-size:.64rem; letter-spacing:.08em; color:var(--gold-light); font-weight:800; white-space:nowrap;}
-.app-header h1{margin:1px 0 0; font-size:1.06rem; letter-spacing:-.02em; line-height:1.2; color:#FFFDF6; white-space:nowrap;}
+.app-header h1{margin:1px 0 0; font-size:1.06rem; letter-spacing:-.02em; line-height:1.18; color:#FFFDF6; white-space:normal; word-break:keep-all;}
+/* v3.1 브랜딩 — 「파크스코어 · 파크골프 초간단 스코어」 390px 폭에서 잘림 없이 2줄 대응 */
+.app-header h1 .hd-name{font-weight:900; white-space:nowrap;}
+.app-header h1 .hd-sep{color:var(--gold-light); font-weight:800;}
+.app-header h1 .hd-sub{display:inline-block; font-size:.84em; font-weight:800; color:#EFE6BF; letter-spacing:-.01em; white-space:nowrap;}
+html.font-xl .app-header h1{font-size:1.02rem;}
+@media (max-width:360px){.app-header h1{font-size:.96rem;} .app-header h1 .hd-sub{font-size:.8em;}}
 .font-btn{
   flex:none; min-width:54px; height:44px; border-radius:14px;
   border:2px solid var(--gold); background:rgba(212,175,55,.16);
@@ -700,7 +707,7 @@ html.font-xl .rs-step-pad .rs-step-btn{width:64px;}
 <header class="app-header">
   <div class="hd-left">
     <div class="hd-brand">KHS_LAB · 국민건강안전연구소</div>
-    <h1>⛳ 파크골프 초간단 스코어</h1>
+    <h1><span class="hd-name">⛳ 파크스코어</span><span class="hd-sep"> · </span><span class="hd-sub">파크골프 초간단 스코어</span></h1>
   </div>
   <button type="button" id="fontToggle" class="font-btn" aria-label="큰 글씨 토글" aria-pressed="false" title="큰 글씨로">가+</button>
 </header>

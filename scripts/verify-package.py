@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""「파크골프 초간단 스코어」 안드로이드 패키지 자동 점검 스크립트.
+"""「파크스코어 · 파크골프 초간단 스코어」 안드로이드 패키지 자동 점검 스크립트.
 
 검사 항목:
   1. 필수 파일 존재
   2. JSON 파싱 + package.json ↔ package-lock.json 정합성 (Capacitor 6.2.4 · Filesystem · Share)
-  3. capacitor.config.json — appId com.khslab.parkgolfscore · appName 파크골프 초간단 스코어
-  4. www/index.html — 단일 HTML · 외부 자원 0 · 핵심 기능 문자열 · 비밀 키 0 · 중복 id 0 · JS 문법(node --check)
+  3. capacitor.config.json — appId com.khslab.parkgolfscore · appName 파크스코어(폰 런처 이름)
+  4. www/index.html — 단일 HTML · 외부 자원 0 · 핵심 기능 문자열 · v3.1 브랜딩(헤더·title·apple title) · 비밀 키 0 · 중복 id 0 · JS 문법(node --check)
   5. 아이콘 PNG 해상도 (resources 1024, www 512/192/maskable)
   6. GitHub Actions 워크플로 필수 단계 포함
-  7. scripts/make-icons.py · patch-android-manifest.py 존재
+  7. scripts/make-icons.py · patch-android-manifest.py(런처 이름 파크스코어 패치) 검사
 
 실행: python3 scripts/verify-package.py
 """
@@ -130,14 +130,23 @@ def main():
             ok("appId = com.khslab.parkgolfscore")
         else:
             fail(f"appId = {cfg.get('appId')!r}")
-        if cfg.get("appName") == "파크골프 초간단 스코어":
-            ok("appName = 파크골프 초간단 스코어")
+        if cfg.get("appName") == "파크스코어":
+            ok("appName = 파크스코어 (런처 이름)")
         else:
             fail(f"appName = {cfg.get('appName')!r}")
         if cfg.get("webDir") == "www":
             ok("webDir = www")
         else:
             fail(f"webDir = {cfg.get('webDir')!r}")
+    if manifest:
+        if manifest.get("name") == "파크스코어 · 파크골프 초간단 스코어":
+            ok("manifest name = 파크스코어 · 파크골프 초간단 스코어")
+        else:
+            fail(f"manifest name = {manifest.get('name')!r}")
+        if manifest.get("short_name") == "파크스코어":
+            ok("manifest short_name = 파크스코어")
+        else:
+            fail(f"manifest short_name = {manifest.get('short_name')!r}")
 
     print("== 4. www/index.html (단일 파일 · 핵심 기능 · 문법) ==")
     html_path = ROOT / "www/index.html"
@@ -184,6 +193,7 @@ def main():
             ("v3.1 심판 패드 모드 · 코스 필터", "🎯 담당 홀 고정 (심판 패드 모드)" in html and "전체 홀 보기" in html and "rsCourseChips" in html and "전체 코스" in html and "rs-pad-box" in html and "rs-step-pad" in html),
             ("v3.1 병합 전송 · GET→PATCH/POST 폴백 · 실제 오류 표시", "function mergeScoreRow" in html and "function fetchRoomScores" in html and "function fallbackSaveTournamentScores" in html and "function scoreErrText" in html and "method: 'PATCH'" in html and "isHolesJsonMissingErr" in html),
             ("v3.1 방 명단 자동 공유", "방 명단 올리기 (초기 0타 등록)" in html and "function registerRosterToRoom" in html and "function syncRosterFromRoom" in html and "room_code: 'eq.' + code" in html),
+            ("v3.1 브랜딩: 헤더 · document.title · apple-mobile-web-app-title", "<title>파크스코어 · 파크골프 초간단 스코어</title>" in html and 'name="apple-mobile-web-app-title" content="파크스코어"' in html and 'class="hd-name">⛳ 파크스코어</span>' in html and 'class="hd-sub">파크골프 초간단 스코어</span>' in html),
         ]
         for name, cond in must:
             if cond:
@@ -235,6 +245,21 @@ def main():
                 fail(f"{rel} 해상도 {got} (기대 {size})")
         else:
             fail(f"{rel} 없음")
+
+    print("== 5-1. 런처 이름 패치 스크립트 ==")
+    patch_py = ROOT / "scripts/patch-android-manifest.py"
+    if patch_py.exists():
+        ptxt = patch_py.read_text(encoding="utf-8")
+        if 'LAUNCHER_APP_NAME = "파크스코어"' in ptxt and "def patch_app_name(" in ptxt:
+            ok("patch-android-manifest.py: LAUNCHER_APP_NAME = 파크스코어 · patch_app_name()")
+        else:
+            fail("patch-android-manifest.py 에 런처 이름(파크스코어) 패치가 없습니다")
+        if "android:label" in ptxt and "title_activity_main" in ptxt:
+            ok("patch-android-manifest.py: android:label · app_name · title_activity_main 치환")
+        else:
+            fail("patch-android-manifest.py: android:label/title_activity_main 치환 누락")
+    else:
+        fail("scripts/patch-android-manifest.py 없음")
 
     print("== 6. 워크플로 필수 단계 ==")
     wf_path = ROOT / ".github/workflows/android-build.yml"

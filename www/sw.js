@@ -1,4 +1,4 @@
-/* 파크골프 초간단 스코어 — 오프라인 캐시 서비스워커 (선택: 정적 웹 호스팅에서만 사용, Capacitor WebView는 미등록) */
+/* 파크스코어 · 파크골프 초간단 스코어 — 오프라인 캐시 서비스워커 (선택: 정적 웹 호스팅에서만 사용, Capacitor WebView는 미등록) */
 const CACHE = 'parkgolf-simple-score-v1';
 const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 

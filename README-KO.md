@@ -1,4 +1,4 @@
-# ⛳ 파크골프 초간단 스코어 — 안드로이드(Capacitor) 패키지 · 비개발자용 가이드
+# ⛳ 파크스코어 · 파크골프 초간단 스코어 — 안드로이드(Capacitor) 패키지 · 비개발자용 가이드
 
 어르신도 한 손으로 쓰는 **왕 큰 글씨 4인 파크골프 스코어카드**에
 **최대 1,000명 대회 명단(엑셀 업로드)·조 편성 자동 뽑기·본체 TV 전광판 연동**까지 담아
@@ -7,10 +7,11 @@
 > 기존 「파크골프의 모든 것」(`mangrove2079/parkgolf-all-in-one`, `com.khslab.parkgolf`)과는
 > **완전히 독립된 별도 앱·별도 저장소**입니다. 기존 저장소는 건드리지 않습니다.
 
-- **앱 이름**: 파크골프 초간단 스코어
+- **앱 이름(스토어 공식 · 앱 내부 헤더)**: 파크스코어 · 파크골프 초간단 스코어
+- **폰 홈 화면 런처 이름**: 파크스코어 (5자 — 파크올인원·파크퀴즈와 3총사 패밀리 통일, 갤럭시에서 `...` 잘림 없음)
 - **패키지명(appId)**: `com.khslab.parkgolfscore`
 - **운영자**: 국민건강안전연구소 (KHS_LAB)
-- **버전**: 1.0.0 (`versionCode 1`) · 웹앱 **v3.1** (2026-12-24 — 전국 575곳 구장 · ✏️ 직접 입력 · 📝 대회 명단 세로 스코어표 · 🎯 홀별 심판 패드 병합 전송)
+- **버전**: 1.0.0 (`versionCode 1`) · 웹앱 **v3.1** (2026-12-24 — 전국 575곳 구장 · ✏️ 직접 입력 · 📝 대회 명단 세로 스코어표 · 🎯 홀별 심판 패드 병합 전송 · 파크스코어 브랜딩)
 - **만든 날짜**: 2026-12-24
 - **디자인**: 딥에메랄드 `#0B3D2E` · 골드 `#D4AF37` · 크림 `#F8F4E8` / 3D 에메랄드·골드 전용 아이콘
 
@@ -30,7 +31,7 @@ parkgolf-simple-score-android/
 │   └── workflows/
 │       └── android-build.yml     ← GitHub Actions 자동 빌드 (Android Studio 없이 APK!)
 ├── www/                          ← 실제 앱 화면 (웹 자산)
-│   ├── index.html                ← 「파크골프 초간단 스코어」 단일 HTML (외부 링크·CDN 0개)
+│   ├── index.html                ← 「파크스코어 · 파크골프 초간단 스코어」 단일 HTML (외부 링크·CDN 0개)
 │   ├── manifest.json             ← PWA 매니페스트
 │   ├── sw.js                     ← 오프라인 캐시 서비스워커 (선택: 정적 웹 호스팅용)
 │   ├── icon-512.png / icon-192.png / icon-maskable-512.png
@@ -40,7 +41,7 @@ parkgolf-simple-score-android/
 │   └── icon-background.png       ← 적응형 아이콘 배경 (딥에메랄드 그라데이션 + 딤플)
 └── scripts/
     ├── make-icons.py             ← 아이콘 다시 만들 때 (선택)
-    ├── patch-android-manifest.py ← 인터넷 권한 자동 반영
+    ├── patch-android-manifest.py ← 인터넷 권한 + 런처 이름(파크스코어) 자동 반영
     └── verify-package.py         ← 패키지 자동 점검 (선택)
 ```
 
@@ -135,7 +136,7 @@ parkgolf-simple-score-android/
    - 정식 출시용 `bundleRelease`(`.aab`)는 Play Console 업로드용 서명 키가 따로 필요합니다.
 
 워크플로 구성: 체크아웃 → Node 20 → JDK 17 → Android SDK 34 → `npm install` → `npx cap add android`
-→ 전용 아이콘 반영(`capacitor-assets generate --android`) → 인터넷 권한 패치 → `npx cap sync android`
+→ 전용 아이콘 반영(`capacitor-assets generate --android`) → 인터넷 권한·런처 이름(`파크스코어`) 패치 → `npx cap sync android`
 → `./gradlew assembleDebug` → APK 아티팩트 업로드.
 
 ---
@@ -144,7 +145,8 @@ parkgolf-simple-score-android/
 
 | 항목 | 값 |
 |---|---|
-| 앱 이름 | 파크골프 초간단 스코어 |
+| 앱 이름 | 파크스코어 · 파크골프 초간단 스코어 |
+| 폰 홈 화면 이름(런처) | 파크스코어 |
 | 패키지명 | `com.khslab.parkgolfscore` |
 | 버전 | `1.0.0` (versionCode 1) |
 | 카테고리 | 스포츠 |
